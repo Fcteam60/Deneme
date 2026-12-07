@@ -1,0 +1,119 @@
+/* FC 27 Lig - Modern katman. style.css'ten SONRA yüklenir. */
+:root{
+  --r:18px;
+  --sh1:0 1px 2px rgba(10,20,15,.05),0 10px 28px -14px rgba(10,20,15,.22);
+  --sh2:0 2px 6px rgba(10,20,15,.08),0 22px 48px -18px rgba(10,20,15,.35);
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.005em}
+body::before{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+
+/* Header: buzlu cam */
+header{
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 70%,transparent);
+  box-shadow:none;padding:10px 14px;
+}
+h1{color:var(--tx);font-size:20px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+h1 img{border-radius:9px;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
+
+/* Ana alan */
+main{padding:14px 14px calc(110px + env(safe-area-inset-bottom,0px))}
+.grid{gap:12px}
+
+/* Kartlar */
+.card{
+  border:1px solid color-mix(in srgb,var(--bd) 65%,transparent);
+  border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh1);
+  animation:rise .45s var(--ease) both;
+}
+.card h3{font-size:16px;letter-spacing:-.01em;margin-bottom:8px}
+.card.mine{border:1.5px solid var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 14%,transparent),var(--sh1)}
+.card.hl{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent),var(--sh2)}
+.row{border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent);padding:7px 0}
+.g{border-radius:9px;padding:1px 8px}
+.rs{border-radius:10px}
+.note,.rt,.lb{letter-spacing:0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Vurgu kutuları (şeritli arka plan yerine yumuşak gradyan) */
+.big{
+  background:linear-gradient(135deg,var(--hi),color-mix(in srgb,var(--hi) 45%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--ac) 18%,transparent);
+  border-radius:var(--r);box-shadow:var(--sh1);
+}
+.dock{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock .big{border-radius:16px}
+
+/* Butonlar ve çipler */
+.btn,.chip,.sel,.f{border-radius:14px}
+.btn,.chip{
+  border-color:color-mix(in srgb,var(--bd) 75%,transparent);
+  transition:transform .15s var(--ease),box-shadow .2s,background .2s,border-color .2s;
+}
+.btn:active,.chip:active,.mb:active,.nav button:active{transform:scale(.96)}
+.btn.p,.on{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 86%,#fff),var(--ac))!important;
+  color:var(--acx)!important;border-color:transparent!important;
+  box-shadow:0 8px 18px -8px var(--ac);
+}
+.opt{border-radius:16px}
+.opt.sl{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.f,.sel,.tin{transition:border-color .2s,box-shadow .2s}
+:is(.btn,.chip,.sel,.f,.tin,.mb,.nav button):focus-visible,
+.f:focus,.sel:focus,.tin:focus{
+  outline:none;border-color:var(--ac);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent);
+}
+.mb{border-radius:50%;box-shadow:var(--sh1)}
+.step{box-shadow:0 4px 10px -4px var(--ac)}
+
+/* Ilerleme çubuğu */
+.bk{height:8px;border-radius:99px}
+.bk i{border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac))}
+
+/* Alt menü: yüzen hap */
+.nav{
+  left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  max-width:520px;margin:0 auto;padding:6px;gap:2px;
+  border:1px solid color-mix(in srgb,var(--bd) 70%,transparent);border-radius:24px;
+  background:color-mix(in srgb,var(--card) 82%,transparent);
+  backdrop-filter:saturate(1.6) blur(20px);-webkit-backdrop-filter:saturate(1.6) blur(20px);
+  box-shadow:var(--sh2);isolation:isolate;
+}
+.nav button{min-height:54px;border-radius:18px;font-size:12px;font-weight:500;transition:color .2s,transform .15s var(--ease)}
+.nav button svg{stroke-width:1.9}
+.nav button.cur{font-weight:700}
+.nav button.cur::before{
+  inset:0;left:0;right:0;top:0;height:auto;z-index:-1;border-radius:18px;
+  background:color-mix(in srgb,var(--ac) 15%,transparent);
+}
+
+/* Toast */
+.toast{
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));border-radius:16px;
+  box-shadow:var(--sh2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+
+/* Diyaloglar */
+.dlg{background:rgba(6,10,8,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dbox{border-radius:22px;padding:20px;box-shadow:var(--sh2);animation:rise .3s var(--ease) both}
+.shimg{border-radius:14px}
+
+/* Raf (kahverengi taban kalktı) */
+.shelf{
+  border-bottom:0;border-radius:var(--r);box-shadow:none;padding:14px 8px 6px;
+  background:linear-gradient(180deg,var(--hi),color-mix(in srgb,var(--hi) 40%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--ac) 14%,transparent);
+}
+
+/* Oyuncu kartları */
+.tc{border-radius:20px;box-shadow:var(--sh2);padding:14px 16px}
+
+@media(min-width:900px){
+  main{max-width:760px}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--sh2);transition:transform .25s var(--ease),box-shadow .25s}
+}
+@media(prefers-reduced-motion:reduce){.card,.dbox{animation:none}}
