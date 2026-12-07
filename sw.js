@@ -13,6 +13,7 @@ const FILES = [
   "./",
   "./index.html",
   "./style.css?v=29.3",
+  "./modern.css?v=29.3",
   "./data.js?v=29.3",
   "./storage.js?v=29.3",
   "./sim.js?v=29.3",
