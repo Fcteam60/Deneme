@@ -14,6 +14,7 @@ Proje derleyici veya harici SDK gerektirmez; doğrudan statik dosya olarak çal�
 |---|---|
 | `index.html` | HTML iskeleti, yakınlaştırma kilitli native PWA viewport, flaşsız tema/turnuva arka planı ön yükleyicisi ve `#cupbg` katmanı |
 | `style.css` | Açık/koyu tema, 5 renk paleti, 3 dinamik turnuva koyu buzlu cam atmosferi (`UCL/UEL/UECL`) ve tüm bileşen stilleri |
+| `modern.css` | Modern tasarım katmanı: `style.css`'ten sonra yüklenir; cam efektli üst çubuk ve alt dock, segmentli sekmeler, yumuşak gölgeli kartlar, ambiyans ışıkları. Kaldırmak için `index.html`'deki `<link>` satırını silmek yeterli |
 | `data.js` | 108 kulüp, 3.262 oyuncu kadrosu (`SQ`), 108 PNG arma eşlemesi (`LOGOS`), kulüp renkleri ve bayraklar |
 | `storage.js` | IndexedDB depolama katmanı, sıralı yazma kuyruğu, 5 kurtarma kopyası ve `BroadcastChannel` çoklu sekme kilidi |
 | `sim.js` | Poisson maç simülasyonu, 36T İsviçre ŞL fikstürü, grup/eleme/lig motoru, 4-3-3 En İyi 11 ve ortak `autoMatchMom()` |
